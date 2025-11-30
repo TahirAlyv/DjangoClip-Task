@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <title>Animal Classifier (CLIP + ResNet18)</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        .container { max-width: 600px; margin: 0 auto; }
+        .card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; }
+        img { max-width: 100%; margin-top: 15px; border-radius: 8px; }
+        ul { list-style: none; padding-left: 0; }
+        li { margin-bottom: 5px; }
+        .prob { color: #555; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>🐶🐱 Animal Image Classifier (CLIP + ResNet18)</h2>
+    <p>Hər hansı bir şəkil yüklə – model ImageNet siniflərinə görə təxmin etməyə çalışacaq.</p>
+
+    <div class="card">
+        <form method="POST" enctype="multipart/form-data">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Təxmin et</button>
+        </form>
+
+        {% if image_url %}
+            <h3>Yüklənmiş şəkil</h3>
+            <img src="{{ image_url }}" alt="Uploaded image">
+        {% endif %}
+
+        {% if clip_results %}
+            <h4>CLIP Top 5:</h4>
+            <ul>
+                {% for label, prob in clip_results %}
+                    <li><strong>{{ label }}</strong> — {{ prob|floatformat:2 }}%</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% if resnet_results %}
+            <h4>ResNet18 Top 5:</h4>
+            <ul>
+                {% for label, prob in resnet_results %}
+                    <li><strong>{{ label }}</strong> — {{ prob|floatformat:2 }}%</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>
